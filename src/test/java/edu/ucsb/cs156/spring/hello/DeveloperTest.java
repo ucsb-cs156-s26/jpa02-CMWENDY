@@ -28,4 +28,28 @@ public class DeveloperTest {
     // TODO: Add additional tests as needed to get to 100% jacoco line coverage, and
     // 100% mutation coverage (all mutants timed out or killed)
 
+    @Test
+    public void getGithubId_returns_correct_githubId() {
+        assertEquals("CMWENDY", Developer.getGithubId());
+    }
+
+    @Test
+    public void getTeam_returns_team_with_correct_name() {
+        Team t = Developer.getTeam();
+        assertEquals("s26-08", t.getName()); 
+    }
+
+    @Test
+    public void getTeam_returns_team_with_correct_members() {
+        Team t = Developer.getTeam();
+        assertTrue(t.getMembers().contains("Wendy"));
+        assertTrue(t.getMembers().contains("Anjali"));
+        assertTrue(t.getMembers().contains("Ria"));
+        assertTrue(t.getMembers().contains("Matthew"));
+        assertTrue(t.getMembers().contains("Taedon"));
+        assertTrue(t.getMembers().contains("Christian"));
+
+
+    }
+
 }
